@@ -14,9 +14,7 @@ import { iconLinks, isActiveLink, mainLinks } from "@/data/navigation";
 import Logo from "./logo";
 
 export default function Navbar() {
-  // true = le menu mobile (hamburger) est ouvert
   const [menuOpen, setMenuOpen] = useState(false);
-  // Adresse de la page affichée, ex. "/actualites"
   const pathname = usePathname();
 
   return (
@@ -24,7 +22,6 @@ export default function Navbar() {
       <nav className="flex items-center justify-between px-4 py-3 md:px-8 xl:px-12 xl:py-4">
         <Logo />
 
-        {/* MENU DESKTOP : visible seulement à partir de xl (1280px) */}
         <ul className="hidden items-center gap-8 xl:flex">
           {mainLinks.map((link) => (
             <li key={link.href} className="relative">

@@ -33,7 +33,7 @@ export async function getEvents(): Promise<EventItem[]> {
     );
   }
 
-  const { data } = await tiketyApi.get<unknown>("/api/Event");
+  const { data } = await tiketyApi.get<unknown>("/Event");
   return extractEvents(data);
 }
 
@@ -44,6 +44,6 @@ export async function getPastEvents(): Promise<EventItem[]> {
     );
   }
 
-  const { data } = await tiketyApi.get<unknown>("/api/Event/Past");
+  const { data } = await tiketyApi.get<unknown>("/Event/Past");
   return extractEvents(data);
 }
