@@ -1,10 +1,12 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { MOCK_EVENTS } from '@/entities/event/model/mockEvents';
 import type { EventCategorySlug } from '@/entities/event/model/types';
 import { Button } from '@/shared/ui/Button';
 import RotatingText from "@/components/RotatingText";
+import { useEvents } from '../home/event/use-events';
+import { getCoverImageUrl } from '@/entities/event/ui/EventCard';
 
 const categories: { label: string; value: EventCategorySlug }[] = [
   { label: 'Tous', value: 'all' },
@@ -20,9 +22,14 @@ const visibleCategories = categories.filter(
 
 export default function DiscoverSection() {
   const [selectedCategory, setSelectedCategory] = useState<EventCategorySlug>('all');
-  const events = selectedCategory === 'all'
-    ? MOCK_EVENTS
-    : MOCK_EVENTS.filter((event) => event.category === selectedCategory);
+  const { data, error, isError, isPending } = useEvents();
+    const events = useMemo(
+      () => (data ?? []).filter((event) => new Date(event.endDate).getTime() >= Date.now()),
+      [data],
+    );
+  // const events = selectedCategory === 'all'
+  //   ? MOCK_EVENTS
+  //   : MOCK_EVENTS.filter((event) => event.category === selectedCategory);
 
   return (
     <section className="mx-auto w-[min(1344px,calc(100%-96px))] pt-[109px] pb-[100px] text-left">
@@ -62,7 +69,7 @@ export default function DiscoverSection() {
               className="group relative h-[463px] overflow-hidden rounded-[22px] bg-slate-900 text-white"
             >
               <img
-                src={event.imageUrl}
+                src={getCoverImageUrl(event.coverImage)}
                 alt={event.title}
                 className="h-[463px] w-[322.5px] object-cover transition-transform duration-300 group-hover:scale-105"
               />

@@ -6,7 +6,7 @@ interface EventCardProps {
   event: EventItem
 }
 
-function getCoverImageUrl(coverImage: string) {
+export function getCoverImageUrl(coverImage: string) {
   if (/^https?:\/\//i.test(coverImage)) return coverImage
 
   const apiUrl = process.env.NEXT_PUBLIC_API_URL
