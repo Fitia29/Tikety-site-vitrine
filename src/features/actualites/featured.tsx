@@ -1,6 +1,10 @@
+import { cacheLife } from "next/cache";
 import CTAButton from "@/components/cta-button";
 
-export default function FeaturedSection() {
+export default async function FeaturedSection() {
+  "use cache";
+  cacheLife("hours");
+
   const currentDate = new Intl.DateTimeFormat("fr-FR", {
     day: "numeric",
     month: "long",
@@ -9,7 +13,7 @@ export default function FeaturedSection() {
   }).format(new Date());
 
   return (
-    <section className="bg-card px-4 py-10 sm:px-6 sm:py-14]">
+    <section className="bg-card px-4 py-10 sm:px-6 sm:py-14">
       <article className="mx-auto mt-[50px] flex w-full max-w-[1200px] flex-col overflow-hidden rounded-[20px] border border-secondary/35 md:min-h-[360px] md:flex-row">
         <img
           className="h-56 w-full object-cover md:h-auto md:w-[48%] md:flex-none"

@@ -1,3 +1,10 @@
+export type EventCategorySlug =
+    | 'all'
+    | 'spectacle-concert'
+    | 'cultures'
+    | 'sports-loisirs'
+    | 'seminaires';
+
 export interface EventItem {
     id: string;
     title: string;
